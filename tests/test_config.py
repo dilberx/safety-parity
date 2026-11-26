@@ -57,5 +57,6 @@ def test_rerun_config_differs_only_in_seed_and_order():
 
 
 def test_eviction_on_hf_is_allowed():
-    s = setup_from_dict(dict(BASE, engine="hf", kv={"policy": "snapkv", "budget": 0.3}))
+    # engine hf decodes one prompt at a time (week 4); SnapKV is not vendored yet, so hybrid stands in.
+    s = setup_from_dict(dict(BASE, engine="hf", batching={"mode": "alone"}, kv={"policy": "hybrid", "budget": 0.3}))
     assert s.kv.budget == 0.3

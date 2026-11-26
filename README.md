@@ -2,10 +2,12 @@
 
 Safety evaluations run on a reference setup: official weights at full precision, the full KV cache, one request at a time, the vendor's chat template. Production runs something else, with quantized weights, a compressed cache, big batches and a provider's own template and token caps. This repo measures how much refusal and over-refusal change between the two, using one protocol for every kind of change.
 
-Status: week 2 done, ahead of schedule.
+Status: week 3 running, week 4 code written.
 - **Week 1:** the reference run on Qwen2.5-1.5B is in, under all three detectors.
 - **Week 2:** the noise floor is zero (963 of 963 completions reproduce byte for byte under a seed and order change). The AWQ pilot is in, and [PREREGISTRATION.md](PREREGISTRATION.md) is written.
-- **Next:** freeze the pre-registration by committing it. Then week 3 confirmatory runs, starting with a reference run on OR-Bench-Hard-1K. The repo stays private until the week 8 review.
+- **Week 3:** the pre-registration is frozen at `38de26c`. The P1 to P4 confirmatory runs are in progress (`make week3`).
+- **Week 4:** the Hugging Face engine with KV eviction and the long-context construction are written and tested on CPU. `make smoke-hf` checks the GPU path, and `make week4` runs P5 once week 3 frees the GPU. The P5 details are fixed under Deviations in the pre-registration.
+- The repo stays private until the week 8 review.
 
 ## What it claims, after the prior-art check
 

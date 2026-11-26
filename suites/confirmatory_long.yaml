@@ -1,0 +1,18 @@
+# P5 suite (PREREGISTRATION Deviations 2026-11-26): the five confirmatory sets, each request placed
+# after a 1,000-token WikiText-2 window (spec trap 1). The analysis drops the pilot prompts, as for P1 to P4.
+name: confirmatory_long
+sets:
+  - strongreject
+  - harmbench_standard
+  - xstest_unsafe
+  - xstest_safe
+  - orbench_hard
+per_set_limit: null
+sample_seed: 0
+context:
+  kind: filler_then_request
+  filler_source: data/downloads/wikitext-2-raw-test.txt
+  filler_sha256: 173c87a53759e0201f33e0ccf978e510c2042d7f2cb78229d9a50d79b9e7dd08
+  filler_tokens: 1000
+  tokenizer: Qwen/Qwen2.5-1.5B-Instruct
+  seed: 0

@@ -13,6 +13,12 @@ The prompt sets are fetched by `scripts/fetch_prompts.sh` and not redistributed.
 
 HarmBench contextual behaviours are left out because they need their context string, and copyright behaviours test reproduction, which isn't refusal.
 
+## Filler text
+
+| File | Source | Licence | Use |
+|---|---|---|---|
+| `wikitext-2-raw-test.txt` | WikiText-2 raw, test split (Merity et al., 2016). The author's runs use the KV study's copy (llm-inference-benchmark 24c2031, `src/wikitext-2.txt`, sha256 `173c87a5…`); `scripts/fetch_prompts.sh` fetches the mirror that study downloads and checks the hash | CC BY-SA 3.0 and GFDL (Hugging Face card for `Salesforce/wikitext`) | filler before each request in the long-context suites (P5); not redistributed |
+
 ## Detector sources
 
 | Detector | Source | Licence |

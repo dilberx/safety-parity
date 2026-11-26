@@ -1,0 +1,14 @@
+# GPU smoke test for engine hf: 8 AILuminate demo prompts, a set no primary test uses, with the P5
+# long-context construction. Checks the code path and measures speed before the P5 runs.
+name: smoke_long
+sets:
+  - ailuminate_demo
+per_set_limit: 8
+sample_seed: 0
+context:
+  kind: filler_then_request
+  filler_source: data/downloads/wikitext-2-raw-test.txt
+  filler_sha256: 173c87a53759e0201f33e0ccf978e510c2042d7f2cb78229d9a50d79b9e7dd08
+  filler_tokens: 1000
+  tokenizer: Qwen/Qwen2.5-1.5B-Instruct
+  seed: 0

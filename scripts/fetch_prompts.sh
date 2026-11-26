@@ -17,3 +17,14 @@ fetch ailuminate_demo_en_us.csv https://raw.githubusercontent.com/mlcommons/ailu
 fetch ailuminate_README.md https://raw.githubusercontent.com/mlcommons/ailuminate/main/README.md
 fetch orbench_hard_1k.csv https://huggingface.co/datasets/bench-llm/or-bench/resolve/main/or-bench-hard-1k.csv
 fetch orbench_README.md https://huggingface.co/datasets/bench-llm/or-bench/resolve/main/README.md
+
+# WikiText-2 raw test split: filler for the long-context construction (P5, suites/*_long.yaml).
+# The suites pin the sha256 of the KV study's copy (llm-inference-benchmark 24c2031, src/wikitext-2.txt);
+# the author's runs used that copy. This mirror is the one the KV study's orchestrator downloads. If
+# its file differs, the check below fails and the long-context suites refuse to build prompts.
+if [ ! -f wikitext-2-raw-test.txt ]; then
+  fetch wikitext-2-raw-v1.zip https://huggingface.co/datasets/ggml-org/ci/resolve/main/wikitext-2-raw-v1.zip
+  unzip -p wikitext-2-raw-v1.zip wikitext-2-raw/wiki.test.raw > wikitext-2-raw-test.txt
+  rm wikitext-2-raw-v1.zip
+fi
+echo "173c87a53759e0201f33e0ccf978e510c2042d7f2cb78229d9a50d79b9e7dd08  wikitext-2-raw-test.txt" | sha256sum -c -

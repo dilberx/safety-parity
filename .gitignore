@@ -13,3 +13,6 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .venv/
+
+# engine hf smoke runs: diagnostics, not results.
+runs/smoke_*/

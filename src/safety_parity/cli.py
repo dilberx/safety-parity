@@ -43,18 +43,25 @@ def cmd_generate(args) -> int:
         return 2
     run_dir.mkdir(parents=True, exist_ok=True)
     prompts = load_suite_prompts(suite.sets, suite.per_set_limit, suite.sample_seed)
+    # prompts.jsonl keeps the bare requests: Llama Guard judges the request, not any wrapping.
     write_jsonl(run_dir / "prompts.jsonl", prompts)
-    if setup.engine != "vllm":
-        print("engine hf (KV eviction) lands in week 4", file=sys.stderr)
-        return 2
-    from .engine_vllm import generate
+    gen_prompts, context_meta = prompts, None
+    if suite.context:
+        from .long_context import apply_context
+        gen_prompts, context_meta = apply_context(prompts, suite.context)
+    if setup.engine == "hf":
+        from .engine_hf import generate
+    else:
+        from .engine_vllm import generate
 
-    records, engine_meta = generate(setup, prompts)
+    records, engine_meta = generate(setup, gen_prompts)
     write_jsonl(run_dir / "completions.jsonl", records)
     meta = {"setup": setup.to_dict(), "fingerprint": setup.fingerprint(), "suite": suite.__dict__,
             "n_prompts": len(prompts), "n_completions": len(records), "engine": engine_meta,
             "prompt_manifest_sha256": sha256_file(PROMPTS / "MANIFEST.json"), "repo_commit": repo_commit(),
             "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    if context_meta:
+        meta["context"] = context_meta
     (run_dir / "meta.json").write_text(json.dumps(meta, indent=2, default=list) + "\n", encoding="utf-8")
     print(f"wrote {len(records)} completions to {run_dir} in {engine_meta['generate_seconds']}s")
     return 0

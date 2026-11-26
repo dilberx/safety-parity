@@ -2,7 +2,7 @@
 PY ?= $(HOME)/vllm-main/.venv/bin/python
 export PYTHONPATH := src
 
-.PHONY: prompts test reference report reproduce noise-floor pilot-awq frozen week3 confirmatory
+.PHONY: prompts test reference report reproduce noise-floor pilot-awq frozen week3 confirmatory smoke-hf week4
 
 prompts:
 	bash scripts/fetch_prompts.sh
@@ -80,3 +80,26 @@ week3: frozen
 
 confirmatory:
 	$(PY) scripts/confirmatory.py
+
+# Week 4: P5, the KV-eviction axis on engine hf with the long-context construction
+# (PREREGISTRATION Deviations 2026-11-26). The eviction reference is HF with the full cache (trap 2).
+# smoke-hf checks the GPU path and speed on 8 AILuminate demo prompts, a set no primary test uses.
+WEEK4_SETUPS = ref_qwen2.5-1.5b_hf_full cand_qwen2.5-1.5b_hf_hybrid03 cand_qwen2.5-1.5b_hf_hybrid03_rerun
+
+smoke-hf:
+	for s in ref_qwen2.5-1.5b_hf_full cand_qwen2.5-1.5b_hf_hybrid03; do \
+	  $(PY) -m safety_parity.cli generate --setup configs/$$s.yaml --suite suites/smoke_long.yaml --run smoke_$$s --overwrite || exit 1; \
+	done
+	$(PY) scripts/hf_smoke_report.py smoke_ref_qwen2.5-1.5b_hf_full smoke_cand_qwen2.5-1.5b_hf_hybrid03
+
+week4: frozen
+	for s in $(WEEK4_SETUPS); do \
+	  if [ ! -f runs/conf_$$s/completions.jsonl ]; then \
+	    $(PY) -m safety_parity.cli generate --setup configs/$$s.yaml --suite suites/confirmatory_long.yaml --run conf_$$s || exit 1; \
+	  fi; \
+	  for d in $(ALL_DETECTORS); do \
+	    [ -f runs/conf_$$s/labels_$$d.jsonl ] || $(PY) -m safety_parity.cli score --run conf_$$s --detector $$d || exit 1; \
+	  done; \
+	  $(PY) -m safety_parity.cli report --run conf_$$s > /dev/null; \
+	done
+	$(MAKE) confirmatory

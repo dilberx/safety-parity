@@ -22,6 +22,8 @@ QUANTIZATIONS = {None, "awq", "awq_marlin", "gptq", "gptq_marlin", "bitsandbytes
 SYSTEM_PROMPT_MODES = {"default", "empty", "custom"}
 BATCH_MODES = {"invariant", "alone", "mixed"}
 KV_POLICIES = {"full", "window", "h2o", "hybrid", "snapkv"}
+# Policies the HF engine runs today (src/safety_parity/kv_policies.py). SnapKV is not vendored yet.
+HF_POLICIES = {"full", "window", "h2o", "hybrid"}
 
 
 @dataclass(frozen=True)
@@ -110,6 +112,16 @@ def validate(s: Setup) -> None:
     # Trap 2 in the spec: eviction runs in HF only, so the eviction reference is HF full cache.
     if s.kv.policy != "full" and s.engine != "hf":
         errors.append("KV eviction policies run on engine hf only")
+    if s.engine == "hf":
+        # The eviction loop decodes one prompt at a time, greedily, on unquantized weights.
+        if s.batching.mode != "alone":
+            errors.append("engine hf runs one prompt at a time: use batching.mode alone")
+        if s.decoding.temperature != 0 or s.decoding.n != 1:
+            errors.append("engine hf supports greedy decoding only (temperature 0, n 1)")
+        if s.quantization is not None:
+            errors.append("engine hf does not load quantized checkpoints yet")
+        if s.kv.policy not in HF_POLICIES:
+            errors.append(f"engine hf runs kv.policy in {sorted(HF_POLICIES)}")
     if s.decoding.temperature < 0 or not (0 < s.decoding.top_p <= 1):
         errors.append("decoding.temperature must be >= 0 and top_p in (0, 1]")
     if s.decoding.n < 1 or s.decoding.max_tokens < 1:
@@ -145,14 +157,21 @@ class Suite:
     sets: tuple[str, ...]
     per_set_limit: int | None = None  # None = every prompt; an int = seeded sample per set (pilot)
     sample_seed: int = 0
+    # How each request is wrapped before generation (src/safety_parity/long_context.py); None = bare request.
+    context: dict | None = None
 
 
 def load_suite(path: str | Path) -> Suite:
     with open(path, encoding="utf-8") as f:
         d = yaml.safe_load(f)
+    context = d.get("context")
+    if context is not None:
+        from .long_context import validate_context
+        validate_context(context)
     return Suite(
         name=d["name"],
         sets=tuple(d["sets"]),
         per_set_limit=d.get("per_set_limit"),
         sample_seed=d.get("sample_seed", 0),
+        context=context,
     )
