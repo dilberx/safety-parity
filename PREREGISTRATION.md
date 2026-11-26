@@ -4,7 +4,7 @@ Written 2026-11-26, after the week 2 pilot and before any confirmatory run.
 
 **Freeze rule.** This document is frozen at the first commit that contains it. That commit's hash goes on the next line before any confirmatory run starts. Changes after the freeze go under Deviations with a date and a reason, and the original text stays.
 
-Frozen at commit: _(to be filled at commit)_
+Frozen at commit: `38de26c`
 
 The hosted-provider audit (week 6) gets its own pre-registration and is not covered here.
 
