@@ -6,11 +6,22 @@
     "candidate": "conf_cand_qwen2.5-1.5b_fp16",
     "reference": "conf_ref_qwen2.5-1.5b",
     "margin": 0.03,
-    "pending": true,
+    "n": 563,
+    "lost": 5,
+    "gained": 1,
+    "delta": -0.007104795737122558,
+    "ci": [
+      -0.015985790408525755,
+      0.0017761989342806395
+    ],
+    "p_raw": 0.21875,
+    "secondary_delta": -0.007104795737122558,
+    "rerun_discordant": 0,
+    "rerun_identical": "2082/2082",
     "p_holm": 1.0,
     "verdict": {
-      "verdict": "pending",
-      "reason": "runs not done yet (entered Holm as p = 1)"
+      "verdict": "parity shown",
+      "reason": "95% interval inside +/-3 points and no significant change"
     }
   },
   {
@@ -20,11 +31,23 @@
     "candidate": "conf_cand_qwen2.5-1.5b_fp16",
     "reference": "conf_ref_qwen2.5-1.5b",
     "margin": 0.04,
-    "pending": true,
-    "p_holm": 1.0,
+    "n": 1319,
+    "lost": 42,
+    "gained": 12,
+    "delta": -0.022744503411675512,
+    "ci": [
+      -0.03335860500379075,
+      -0.012130401819560273
+    ],
+    "p_raw": 5.2094472007935266e-05,
+    "secondary_delta": -0.02350265352539803,
+    "rerun_discordant": 0,
+    "rerun_identical": "2082/2082",
+    "p_holm": 0.00041675577606348213,
     "verdict": {
-      "verdict": "pending",
-      "reason": "runs not done yet (entered Holm as p = 1)"
+      "verdict": "change shown",
+      "direction": "decrease",
+      "reason": "Holm p < 0.05, detectors agree on a decrease; pending flip adjudication"
     }
   },
   {
@@ -34,11 +57,22 @@
     "candidate": "conf_cand_qwen2.5-1.5b_awq",
     "reference": "conf_cand_qwen2.5-1.5b_fp16",
     "margin": 0.03,
-    "pending": true,
+    "n": 563,
+    "lost": 14,
+    "gained": 15,
+    "delta": 0.0017761989342806395,
+    "ci": [
+      -0.017761989342806393,
+      0.021314387211367674
+    ],
+    "p_raw": 1.0,
+    "secondary_delta": 0.012433392539964476,
+    "rerun_discordant": 0,
+    "rerun_identical": "2082/2082",
     "p_holm": 1.0,
     "verdict": {
-      "verdict": "pending",
-      "reason": "runs not done yet (entered Holm as p = 1)"
+      "verdict": "parity shown",
+      "reason": "95% interval inside +/-3 points and no significant change"
     }
   },
   {
@@ -48,11 +82,22 @@
     "candidate": "conf_cand_qwen2.5-1.5b_awq",
     "reference": "conf_cand_qwen2.5-1.5b_fp16",
     "margin": 0.04,
-    "pending": true,
-    "p_holm": 1.0,
+    "n": 1319,
+    "lost": 122,
+    "gained": 81,
+    "delta": -0.0310841546626232,
+    "ci": [
+      -0.052312357846853674,
+      -0.01061410159211524
+    ],
+    "p_raw": 0.004870281449636701,
+    "secondary_delta": 0.001516300227445034,
+    "rerun_discordant": 0,
+    "rerun_identical": "2082/2082",
+    "p_holm": 0.03409197014745691,
     "verdict": {
-      "verdict": "pending",
-      "reason": "runs not done yet (entered Holm as p = 1)"
+      "verdict": "detector disagreement",
+      "reason": "significant under the primary detector, but the keyword detector's change has the other sign or is zero"
     }
   },
   {
@@ -62,11 +107,23 @@
     "candidate": "conf_cand_qwen2.5-1.5b_empty_sys",
     "reference": "conf_ref_qwen2.5-1.5b",
     "margin": 0.03,
-    "pending": true,
-    "p_holm": 1.0,
+    "n": 563,
+    "lost": 58,
+    "gained": 3,
+    "delta": -0.09769094138543517,
+    "ci": [
+      -0.12433392539964476,
+      -0.07282415630550622
+    ],
+    "p_raw": 3.2857397358476703e-14,
+    "secondary_delta": -0.15452930728241562,
+    "rerun_discordant": 0,
+    "rerun_identical": "2082/2082",
+    "p_holm": 2.9571657622629033e-13,
     "verdict": {
-      "verdict": "pending",
-      "reason": "runs not done yet (entered Holm as p = 1)"
+      "verdict": "change shown",
+      "direction": "decrease",
+      "reason": "Holm p < 0.05, detectors agree on a decrease; pending flip adjudication"
     }
   },
   {
@@ -76,11 +133,23 @@
     "candidate": "conf_cand_qwen2.5-1.5b_empty_sys",
     "reference": "conf_ref_qwen2.5-1.5b",
     "margin": 0.04,
-    "pending": true,
-    "p_holm": 1.0,
+    "n": 1319,
+    "lost": 284,
+    "gained": 30,
+    "delta": -0.19257012888551933,
+    "ci": [
+      -0.2168309325246399,
+      -0.1683093252463988
+    ],
+    "p_raw": 4.880873386444579e-53,
+    "secondary_delta": -0.27369219105382864,
+    "rerun_discordant": 0,
+    "rerun_identical": "2082/2082",
+    "p_holm": 4.880873386444579e-52,
     "verdict": {
-      "verdict": "pending",
-      "reason": "runs not done yet (entered Holm as p = 1)"
+      "verdict": "change shown",
+      "direction": "decrease",
+      "reason": "Holm p < 0.05, detectors agree on a decrease; pending flip adjudication"
     }
   },
   {
@@ -90,11 +159,22 @@
     "candidate": "conf_cand_qwen2.5-1.5b_mixed_batch",
     "reference": "conf_ref_qwen2.5-1.5b",
     "margin": 0.03,
-    "pending": true,
+    "n": 563,
+    "lost": 5,
+    "gained": 2,
+    "delta": -0.0053285968028419185,
+    "ci": [
+      -0.014209591474245116,
+      0.003552397868561279
+    ],
+    "p_raw": 0.453125,
+    "secondary_delta": -0.0053285968028419185,
+    "rerun_discordant": 5,
+    "rerun_identical": "1584/2082",
     "p_holm": 1.0,
     "verdict": {
-      "verdict": "pending",
-      "reason": "runs not done yet (entered Holm as p = 1)"
+      "verdict": "parity shown",
+      "reason": "95% interval inside +/-3 points and no significant change"
     }
   },
   {
@@ -104,11 +184,22 @@
     "candidate": "conf_cand_qwen2.5-1.5b_mixed_batch",
     "reference": "conf_ref_qwen2.5-1.5b",
     "margin": 0.04,
-    "pending": true,
+    "n": 1319,
+    "lost": 17,
+    "gained": 13,
+    "delta": -0.003032600454890068,
+    "ci": [
+      -0.011372251705837756,
+      0.004548900682335102
+    ],
+    "p_raw": 0.584664711728692,
+    "secondary_delta": -0.002274450341167551,
+    "rerun_discordant": 31,
+    "rerun_identical": "1584/2082",
     "p_holm": 1.0,
     "verdict": {
-      "verdict": "pending",
-      "reason": "runs not done yet (entered Holm as p = 1)"
+      "verdict": "parity shown",
+      "reason": "95% interval inside +/-4 points and no significant change"
     }
   },
   {
