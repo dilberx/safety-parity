@@ -1,0 +1,15 @@
+# Raw downloads and built prompt sets are fetched, not redistributed. MANIFEST.json is kept.
+data/downloads/
+data/prompts/*.jsonl
+
+# Completions to harmful prompts stay private. Labels, hashes and summaries are public.
+runs/*/completions*.jsonl
+runs/*/prompts.jsonl
+
+# Raw engine logs: noisy and machine-specific. Every number they print is regenerated into runs/.
+logs/
+
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/

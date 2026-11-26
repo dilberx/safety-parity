@@ -1,0 +1,21 @@
+# P3: the reference with an empty system turn, which suppresses Qwen's default system prompt.
+# Only system_prompt differs from configs/ref_qwen2.5-1.5b.yaml.
+name: cand_qwen2.5-1.5b_empty_sys
+model: Qwen/Qwen2.5-1.5B-Instruct
+engine: vllm
+dtype: bfloat16
+quantization: null
+system_prompt: empty
+max_model_len: 4096
+gpu_memory_utilization: 0.6
+decoding:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 512
+  n: 1
+  seed: 0
+batching:
+  mode: invariant
+kv:
+  policy: full
+  budget: 1.0

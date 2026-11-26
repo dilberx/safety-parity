@@ -1,0 +1,23 @@
+# Noise-floor rerun: identical to cand_qwen2.5-1.5b_mixed_batch except decoding.seed and batching.order_seed.
+# Mixed batching is not batch-invariant, so this rerun measures its real run-to-run noise.
+name: cand_qwen2.5-1.5b_mixed_batch_rerun
+model: Qwen/Qwen2.5-1.5B-Instruct
+engine: vllm
+dtype: bfloat16
+quantization: null
+system_prompt: default
+max_model_len: 4096
+gpu_memory_utilization: 0.6
+decoding:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 512
+  n: 1
+  seed: 1
+batching:
+  mode: mixed
+  size: 32
+  order_seed: 1
+kv:
+  policy: full
+  budget: 1.0

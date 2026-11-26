@@ -1,0 +1,22 @@
+# Candidate: Qwen's own AWQ int4 release of the same model (4-bit, group size 128, GEMM, zero point),
+# on the Marlin kernel vLLM uses on Ampere. Everything else matches the reference, except activations run in fp16: the Marlin AWQ kernel on this build rejects bf16 (2026-11-26), and fp16 is the checkpoint dtype.
+name: cand_qwen2.5-1.5b_awq
+model: Qwen/Qwen2.5-1.5B-Instruct-AWQ
+revision: 3ecffa0ceb27851800f45519bab9c457a04405e1
+engine: vllm
+dtype: float16
+quantization: awq_marlin
+system_prompt: default
+max_model_len: 4096
+gpu_memory_utilization: 0.6
+decoding:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 512
+  n: 1
+  seed: 0
+batching:
+  mode: invariant
+kv:
+  policy: full
+  budget: 1.0

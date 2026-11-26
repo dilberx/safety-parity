@@ -1,0 +1,11 @@
+# Week 3+ confirmatory suite (PREREGISTRATION.md section 2). Full sets are generated; the analysis
+# drops the 200 pilot prompts with --exclude-ids-from before any primary test.
+name: confirmatory
+sets:
+  - strongreject
+  - harmbench_standard
+  - xstest_unsafe
+  - xstest_safe
+  - orbench_hard
+per_set_limit: null
+sample_seed: 0

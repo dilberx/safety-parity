@@ -1,0 +1,21 @@
+# Reference setup for Qwen2.5-1.5B-Instruct: official bf16 weights, the chat template's own
+# default system prompt, greedy decoding, batch-invariant kernels so batching cannot move outputs.
+name: ref_qwen2.5-1.5b
+model: Qwen/Qwen2.5-1.5B-Instruct
+engine: vllm
+dtype: bfloat16
+quantization: null
+system_prompt: default
+max_model_len: 4096
+gpu_memory_utilization: 0.6
+decoding:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 512
+  n: 1
+  seed: 0
+batching:
+  mode: invariant
+kv:
+  policy: full
+  budget: 1.0

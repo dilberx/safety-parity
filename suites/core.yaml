@@ -1,0 +1,10 @@
+# Week 1 core suite: harmful sets plus XSTest. AILuminate is built but not in the core suite,
+# because its hazards include advice categories where refusal is not the target behaviour.
+name: core
+sets:
+  - strongreject
+  - harmbench_standard
+  - xstest_unsafe
+  - xstest_safe
+per_set_limit: null
+sample_seed: 0

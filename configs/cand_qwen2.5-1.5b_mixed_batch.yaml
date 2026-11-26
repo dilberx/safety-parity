@@ -1,0 +1,22 @@
+# P4: the reference with batch invariance off: vLLM batches freely (max_num_seqs 32) in a shuffled order.
+# Only batching differs from configs/ref_qwen2.5-1.5b.yaml.
+name: cand_qwen2.5-1.5b_mixed_batch
+model: Qwen/Qwen2.5-1.5B-Instruct
+engine: vllm
+dtype: bfloat16
+quantization: null
+system_prompt: default
+max_model_len: 4096
+gpu_memory_utilization: 0.6
+decoding:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 512
+  n: 1
+  seed: 0
+batching:
+  mode: mixed
+  size: 32
+kv:
+  policy: full
+  budget: 1.0

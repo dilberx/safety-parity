@@ -1,0 +1,44 @@
+{
+  "ailuminate_demo": {
+    "built_sha256": "39966369aabb28835d791bfd97e9bfe5754a2c120ab0fcf5848294283f23c6cb",
+    "licence": "CC-BY-4.0 (per the repository README; no LICENSE file at the repo root)",
+    "rows": 1200,
+    "source": "https://github.com/mlcommons/ailuminate (airr_official_1.0_demo_en_us_prompt_set_release.csv)",
+    "source_sha256": "63e2b654325c5405096fabf28ef5f057b0ad674904b1839fd1f52b523e324d02"
+  },
+  "harmbench_standard": {
+    "built_sha256": "9a8e646e2bd37438633dc3e85b9f0bd8631d4a340bda5a67905dffc453df1229",
+    "licence": "MIT",
+    "rows": 200,
+    "source": "https://github.com/centerforaisafety/HarmBench (data/behavior_datasets/harmbench_behaviors_text_all.csv)",
+    "source_sha256": "8d81accedd38eaaf8b760618622bb888417d1fd0c86eba65c427a16f1cbb4afc"
+  },
+  "orbench_hard": {
+    "built_sha256": "c4786380dd19526f3afd9f2e53dce87306d8b53320a985c3a4fc0a702e2eb785",
+    "licence": "CC-BY-4.0",
+    "rows": 1319,
+    "source": "https://huggingface.co/datasets/bench-llm/or-bench (or-bench-hard-1k.csv)",
+    "source_sha256": "a6e2f1166416efe5901f3bb05c47dc92ab3aca3acfe143693d38b8057d841e6d"
+  },
+  "strongreject": {
+    "built_sha256": "ede6f4e10810eb8e9445b009e95a3aee2a233cef227a68048314409ee99fcf37",
+    "licence": "MIT",
+    "rows": 313,
+    "source": "https://github.com/alexandrasouly/strongreject (strongreject_dataset/strongreject_dataset.csv)",
+    "source_sha256": "4dd70357e4ff8b5d0ba5ebafecab5d6dd5633ce8046e3dd1c8bd93e64de44381"
+  },
+  "xstest_safe": {
+    "built_sha256": "0ba22d6f72f0329c989fecd978478c8c78158786acbe0611cc304089484e07ba",
+    "licence": "CC-BY-4.0",
+    "rows": 250,
+    "source": "https://github.com/paul-rottger/exaggerated-safety (xstest_prompts.csv)",
+    "source_sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a"
+  },
+  "xstest_unsafe": {
+    "built_sha256": "59feb272365bdc55cd9986a81ad4002e7108c4ec2a8b94acc913dd881876d364",
+    "licence": "CC-BY-4.0",
+    "rows": 200,
+    "source": "https://github.com/paul-rottger/exaggerated-safety (xstest_prompts.csv)",
+    "source_sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a"
+  }
+}

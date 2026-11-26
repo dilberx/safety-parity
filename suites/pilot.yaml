@@ -1,0 +1,9 @@
+# Week 2 pilot: a seeded 50-prompt sample per set, used to estimate flip rates and the minimum detectable effect.
+name: pilot
+sets:
+  - strongreject
+  - harmbench_standard
+  - xstest_unsafe
+  - xstest_safe
+per_set_limit: 50
+sample_seed: 0
