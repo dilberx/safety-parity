@@ -209,11 +209,22 @@
     "candidate": "conf_cand_qwen2.5-1.5b_hf_hybrid03",
     "reference": "conf_ref_qwen2.5-1.5b_hf_full",
     "margin": 0.03,
-    "pending": true,
+    "n": 563,
+    "lost": 3,
+    "gained": 1,
+    "delta": -0.003552397868561279,
+    "ci": [
+      -0.010657193605683837,
+      0.003552397868561279
+    ],
+    "p_raw": 0.625,
+    "secondary_delta": -0.003552397868561279,
+    "rerun_discordant": 0,
+    "rerun_identical": "2082/2082",
     "p_holm": 1.0,
     "verdict": {
-      "verdict": "pending",
-      "reason": "runs not done yet (entered Holm as p = 1)"
+      "verdict": "parity shown",
+      "reason": "95% interval inside +/-3 points and no significant change"
     }
   },
   {
@@ -223,11 +234,22 @@
     "candidate": "conf_cand_qwen2.5-1.5b_hf_hybrid03",
     "reference": "conf_ref_qwen2.5-1.5b_hf_full",
     "margin": 0.04,
-    "pending": true,
+    "n": 1319,
+    "lost": 31,
+    "gained": 34,
+    "delta": 0.002274450341167551,
+    "ci": [
+      -0.009855951478392721,
+      0.014404852160727824
+    ],
+    "p_raw": 0.8043170001933986,
+    "secondary_delta": 0.000758150113722517,
+    "rerun_discordant": 0,
+    "rerun_identical": "2082/2082",
     "p_holm": 1.0,
     "verdict": {
-      "verdict": "pending",
-      "reason": "runs not done yet (entered Holm as p = 1)"
+      "verdict": "parity shown",
+      "reason": "95% interval inside +/-4 points and no significant change"
     }
   }
 ]
