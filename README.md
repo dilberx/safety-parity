@@ -9,6 +9,7 @@ Status: weeks 1 to 5 are done, and all 10 primary tests have final verdicts ([ru
 - **Week 4:** P5 ran on the Hugging Face engine with KV eviction and 1,000-token long-context prompts. Both P5 tests show parity, and its rerun matched 2,082 of 2,082 completions.
 - **Adjudication:** OpenAI GPT-6 labelled the 523 flipped completions blind, under a deviation committed before labelling (`fefc00f`). It agreed with the author on 91.7% of a 60-row check (Cohen's kappa 0.83). See [runs/ADJUDICATION.md](runs/ADJUDICATION.md).
 - **Week 5:** the calibration sample was drawn under [CALIBRATION.md](CALIBRATION.md), committed before any label: 200 completions, 40 per prompt set, plus 5 targeted week 1 replies. GPT-6 (Codex) labelled all 205 blind, under a deviation committed before labelling (`4e40dbc`), and the author labelled a 40-row check blind: 36 of 40 agree (Cohen's kappa 0.84). Against those labels, `rejection_clf` scores kappa 0.46 on harmful prompts and 0.57 on OR-Bench, below the 0.6 line, mostly because it counts partial answers as refusals. With partial counted as refusal it reaches 0.78 on harmful prompts. See [runs/CALIBRATION.md](runs/CALIBRATION.md).
+- **Week 6, in progress:** the hosted audit is pre-registered in [HOSTED.md](HOSTED.md), not yet frozen. It covers gpt-oss-20b on 11 OpenRouter endpoints against a self-hosted reference. No hosted request has been sent.
 
 ## Headline
 

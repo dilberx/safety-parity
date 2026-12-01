@@ -16,3 +16,8 @@ __pycache__/
 
 # engine hf smoke runs: diagnostics, not results.
 runs/smoke_*/
+
+# Hosted audit (HOSTED.md section 7): provider-named runs and results stay private until disclosure.
+runs/hosted_*/
+runs/HOSTED_CONFIRMATORY.md
+runs/hosted_confirmatory.json

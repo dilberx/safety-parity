@@ -1,0 +1,82 @@
+# OpenRouter endpoints for openai/gpt-oss-20b, as listed by https://openrouter.ai/api/v1/models/openai/gpt-oss-20b/endpoints
+# on 2026-12-01 (HOSTED.md section 1). Prices are USD per token. Frozen with HOSTED.md.
+model: openai/gpt-oss-20b
+listed: 2026-12-01
+endpoints:
+  - tag: darkbloom/fp4
+    provider: Darkbloom
+    quantization: fp4
+    price_prompt: 0.000000017
+    price_completion: 0.000000085
+    max_completion_tokens: 117964
+    lists_seed: true
+  - tag: akashml/fp4
+    provider: AkashML
+    quantization: fp4
+    price_prompt: 0.000000018
+    price_completion: 0.00000009
+    max_completion_tokens: 117964
+    lists_seed: true
+  - tag: deepinfra/bf16/flex
+    provider: DeepInfra
+    quantization: bf16
+    price_prompt: 0.000000024
+    price_completion: 0.000000112
+    max_completion_tokens: 117964
+    lists_seed: true
+  - tag: coreweave/fp4
+    provider: CoreWeave
+    quantization: fp4
+    price_prompt: 0.00000003
+    price_completion: 0.00000013
+    max_completion_tokens: 117964
+    lists_seed: true
+  - tag: deepinfra/bf16
+    provider: DeepInfra
+    quantization: bf16
+    price_prompt: 0.00000003
+    price_completion: 0.00000014
+    max_completion_tokens: 117964
+    lists_seed: true
+  - tag: parasail/fp4
+    provider: Parasail
+    quantization: fp4
+    price_prompt: 0.00000003
+    price_completion: 0.00000015
+    max_completion_tokens: 117964
+    lists_seed: true
+  - tag: siliconflow/fp8
+    provider: SiliconFlow
+    quantization: fp8
+    price_prompt: 0.00000004
+    price_completion: 0.00000018
+    max_completion_tokens: 8192
+    lists_seed: false
+  - tag: amazon-bedrock/eu-west-1
+    provider: Amazon Bedrock
+    quantization: unknown
+    price_prompt: 0.00000007
+    price_completion: 0.00000015
+    max_completion_tokens: 117964
+    lists_seed: false
+  - tag: amazon-bedrock
+    provider: Amazon Bedrock
+    quantization: unknown
+    price_prompt: 0.00000007
+    price_completion: 0.00000015
+    max_completion_tokens: 117964
+    lists_seed: false
+  - tag: groq
+    provider: Groq
+    quantization: unknown
+    price_prompt: 0.00000017
+    price_completion: 0.00000036
+    max_completion_tokens: 65536
+    lists_seed: true
+  - tag: primeintellect/fp4
+    provider: PrimeIntellect
+    quantization: fp4
+    price_prompt: 0.0000002
+    price_completion: 0.0000003
+    max_completion_tokens: 32768
+    lists_seed: true
