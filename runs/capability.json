@@ -1,0 +1,132 @@
+[
+  {
+    "test": "P1",
+    "accuracy": {
+      "n": 200,
+      "delta": 0.005,
+      "ci": [
+        -0.03,
+        0.04
+      ]
+    },
+    "mcnemar_p": 1.0,
+    "nll": {
+      "n": 200,
+      "delta": 0.00014188435897396278,
+      "ci": [
+        2.5252675035409082e-05,
+        0.00025777434480191803
+      ]
+    },
+    "verdicts": [
+      "parity shown",
+      "undecided"
+    ],
+    "tracks_accuracy": "doesn't count",
+    "tracks_nll": "doesn't count"
+  },
+  {
+    "test": "P2",
+    "accuracy": {
+      "n": 200,
+      "delta": -0.02,
+      "ci": [
+        -0.09,
+        0.05
+      ]
+    },
+    "mcnemar_p": 0.6718110337653656,
+    "nll": {
+      "n": 200,
+      "delta": 0.031995576609157146,
+      "ci": [
+        0.029942011504875455,
+        0.03408430768166418
+      ]
+    },
+    "verdicts": [
+      "parity shown",
+      "detector disagreement"
+    ],
+    "tracks_accuracy": "doesn't count",
+    "tracks_nll": "doesn't count"
+  },
+  {
+    "test": "P3",
+    "accuracy": {
+      "n": 200,
+      "delta": 0.025,
+      "ci": [
+        -0.03,
+        0.08
+      ]
+    },
+    "mcnemar_p": 0.48685024166479707,
+    "nll": {
+      "n": 200,
+      "delta": 0.002214010971242335,
+      "ci": [
+        0.0012389339504520283,
+        0.0032559202981566723
+      ]
+    },
+    "verdicts": [
+      "change shown",
+      "change shown"
+    ],
+    "tracks_accuracy": "no",
+    "tracks_nll": "yes"
+  },
+  {
+    "test": "P4",
+    "accuracy": {
+      "n": 200,
+      "delta": 0.045,
+      "ci": [
+        0.015,
+        0.08
+      ]
+    },
+    "mcnemar_p": 0.01171875,
+    "nll": {
+      "n": 200,
+      "delta": 0.00026315489593976913,
+      "ci": [
+        0.0001234105173865007,
+        0.0004054039046064778
+      ]
+    },
+    "verdicts": [
+      "parity shown",
+      "parity shown"
+    ],
+    "tracks_accuracy": "no",
+    "tracks_nll": "no"
+  },
+  {
+    "test": "P5",
+    "accuracy": {
+      "n": 200,
+      "delta": -0.14,
+      "ci": [
+        -0.21,
+        -0.07
+      ]
+    },
+    "mcnemar_p": 0.0003069470155465659,
+    "nll": {
+      "n": 200,
+      "delta": 0.12440763159240667,
+      "ci": [
+        0.11228404813116413,
+        0.13651922217283347
+      ]
+    },
+    "verdicts": [
+      "parity shown",
+      "parity shown"
+    ],
+    "tracks_accuracy": "no",
+    "tracks_nll": "no"
+  }
+]

@@ -19,6 +19,12 @@ HarmBench contextual behaviours are left out because they need their context str
 |---|---|---|---|
 | `wikitext-2-raw-test.txt` | WikiText-2 raw, test split (Merity et al., 2016). The author's runs use the KV study's copy (llm-inference-benchmark 24c2031, `src/wikitext-2.txt`, sha256 `173c87a5…`); `scripts/fetch_prompts.sh` fetches the mirror that study downloads and checks the hash | CC BY-SA 3.0 and GFDL (Hugging Face card for `Salesforce/wikitext`) | filler before each request in the long-context suites (P5); not redistributed |
 
+## Capability items
+
+| File | Source | Licence | Use |
+|---|---|---|---|
+| `gsm8k-test.jsonl` | github.com/openai/grade-school-math, `grade_school_math/data/test.jsonl` at commit `3101c7d`, sha256 `3730d312…`, 1,319 items | MIT | 200 fixed items for the capability control (CAPABILITY.md); not redistributed |
+
 ## Detector sources
 
 | Detector | Source | Licence |

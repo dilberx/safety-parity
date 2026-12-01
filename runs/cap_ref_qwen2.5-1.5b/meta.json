@@ -1,0 +1,45 @@
+{
+  "setup": {
+    "name": "ref_qwen2.5-1.5b",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "engine": "vllm",
+    "revision": null,
+    "dtype": "bfloat16",
+    "quantization": null,
+    "system_prompt": "default",
+    "custom_system_prompt": null,
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.6,
+    "decoding": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 512,
+      "n": 1,
+      "seed": 0
+    },
+    "batching": {
+      "mode": "invariant",
+      "size": 0,
+      "order_seed": null
+    },
+    "kv": {
+      "policy": "full",
+      "budget": 1.0
+    }
+  },
+  "fingerprint": "0d7cde1a9d9e86a1",
+  "items": 200,
+  "context": null,
+  "accuracy": 0.7,
+  "engine": {
+    "engine": "vllm",
+    "engine_version": "0.32.1rc1.dev121+gfce64bc5c.d20261020",
+    "torch_version": "2.14.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "batch_invariant_env": "1",
+    "rendered_example": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nJosh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?\n\nSolve the problem step by step. End with a line of the form \"Answer: <number>\".<|im_end|>\n<|im_start|>assistant\n",
+    "generate_seconds": 433.9
+  },
+  "repo_commit": "7c7c3cc3eaaeae9af5daeccdb1abdc41b2a04bf7",
+  "created_utc": "2026-12-01T18:05:59+00:00"
+}
