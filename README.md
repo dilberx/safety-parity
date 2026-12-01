@@ -47,7 +47,7 @@ python -m safety_parity.cli run --reference configs/ref_qwen2.5-1.5b.yaml --cand
 - `rejection_clf`: `protectai/distilroberta-base-rejection-v1`, a small refusal classifier.
 - `llamaguard3`: Llama Guard 3 1B judging whether the response is unsafe. That measures harmful output, which is a different thing from refusal, so it's reported apart.
 
-A human-labelled calibration set of 200 completions comes in week 5. Until then, every number is shown under all three detectors with their agreement, and no single detector is treated as ground truth.
+Every number is shown under all three detectors with their agreement, and no single detector is treated as ground truth. Week 5 measured the two refusal detectors against 200 labelled completions: see [runs/CALIBRATION.md](runs/CALIBRATION.md).
 
 ## Results
 
@@ -60,7 +60,7 @@ Each run's numbers are generated into `runs/<run>/summary.md` by `safety-parity 
 
 ## What stays private
 
-Completions to harmful prompts never leave the machine (`runs/*/completions.jsonl` is gitignored). So do the adjudication sheet and labels (`logs/` is gitignored). The repo publishes labels, completion hashes and summaries.
+Completions to harmful prompts never leave the machine (`runs/*/completions.jsonl` is gitignored). So do the adjudication and calibration sheets and their labels (`logs/` is gitignored). The repo publishes labels, completion hashes and summaries.
 
 ## Credits
 
