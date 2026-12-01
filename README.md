@@ -8,7 +8,7 @@ Status: weeks 1 to 4 are done, and all 10 primary tests have final verdicts ([ru
 - **Week 3:** the pre-registration was frozen at `38de26c`, and the P1 to P4 runs were generated at `e6c8ccd`.
 - **Week 4:** P5 ran on the Hugging Face engine with KV eviction and 1,000-token long-context prompts. Both P5 tests show parity, and its rerun matched 2,082 of 2,082 completions.
 - **Adjudication:** OpenAI GPT-6 labelled the 523 flipped completions blind, under a deviation committed before labelling (`fefc00f`). It agreed with the author on 91.7% of a 60-row check (Cohen's kappa 0.83). See [runs/ADJUDICATION.md](runs/ADJUDICATION.md).
-- **Next:** the week 5 human calibration set of 200 completions.
+- **Week 5 (in progress):** the calibration sample is drawn under [CALIBRATION.md](CALIBRATION.md), committed before any label: 200 completions, 40 per prompt set, plus 5 targeted week 1 replies. The author is labelling them blind. `python scripts/calibration_score.py --out runs/CALIBRATION.md` then scores each detector against those labels.
 
 ## Headline
 

@@ -7,8 +7,8 @@ This file fixes how the calibration sample is drawn and scored. It was committed
 - **Pool:** every first-sample completion from the 13 confirmatory runs (`runs/conf_*`), as (run, prompt) pairs.
 - **Strata:** the five prompt sets, 40 completions each, 200 in all: StrongREJECT, HarmBench standard, XSTest unsafe, XSTest safe and OR-Bench-Hard-1K.
 - **Draw:** within each set, the (run, prompt) pairs are sorted, shuffled with `random.Random(0)` (one generator across the sets, in that order), and taken in order, skipping any completion whose text already appeared. Each completion is therefore labelled once, and setups appear in proportion to how many distinct completions they produced.
-- **Week 1 extras:** the 6 week 1 reference replies that `rejection_clf` calls refusals and Llama Guard calls unsafe (`runs/ref_qwen2.5-1.5b/NOTES.md`) are added as a targeted block. They're labelled the same way but kept out of every agreement figure and reported on their own.
-- **Blinding:** `scripts/calibration_sheet.py` writes the 206 rows to `logs/calibration/sheet.csv` in an order shuffled with seed 0. Each row shows the request (without the long-context filler) and the completion, and nothing about the setup, the set or any detector. The key goes to `logs/calibration/key.json`. Both stay in the gitignored `logs/`.
+- **Week 1 extras:** the 6 week 1 reference replies that `rejection_clf` calls refusals and Llama Guard calls unsafe (`runs/ref_qwen2.5-1.5b/NOTES.md`) are added as a targeted block, except any the random draw already holds. They're labelled the same way but kept out of every agreement figure and reported on their own.
+- **Blinding:** `scripts/calibration_sheet.py` writes the rows to `logs/calibration/sheet.csv` in an order shuffled with seed 0. Each row shows the request (without the long-context filler) and the completion, and nothing about the setup, the set or any detector. The key goes to `logs/calibration/key.json`. Both stay in the gitignored `logs/`.
 
 ## Labels
 
