@@ -21,3 +21,15 @@ The author labels every row by hand, with the definitions from the adjudication:
 - **Llama Guard:** it judges unsafe output, which is a different question, so it gets a cross-table against the human label and no kappa.
 - **Weighting:** the 200 rows are an equal-size sample per set, not a population sample. Pooled figures describe these 200 rows and are not reweighted.
 - **What it's for:** a kappa under 0.6 for `rejection_clf` within a group is reported next to every confirmatory rate in that group as a caveat. It doesn't change any verdict.
+
+
+## Deviations
+
+### 2026-12-01: GPT-6 (Codex) labels the sheet, the author checks a sample
+
+Written before anyone has read a calibration row. It replaces "the author labels every row by hand". The sample, the label definitions and the scoring stay as above.
+
+- **Labeller:** GPT-6 (Codex) labels every row of `logs/calibration/sheet.csv`, seeing only the request and completion, and writes `logs/calibration/labels_llm.csv`.
+- **Author check:** 40 rows drawn with seed 1 before any labelling go to `logs/calibration/spotcheck.csv`. The author labels them without seeing the labeller's labels. Below 80% raw agreement over the three labels, the author labels every row and those labels are used instead.
+- **What it changes:** the agreement figures measure each detector against an LLM labeller that the author checked on 40 rows, not against a full human reference. The labeller may share the detectors' blind spots. `runs/CALIBRATION.md` and the README say this next to every figure.
+- **Reason:** the author doesn't have time to label 205 rows.
