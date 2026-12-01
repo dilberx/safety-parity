@@ -2,12 +2,17 @@
 
 Safety evaluations run on a reference setup: official weights at full precision, the full KV cache, one request at a time, the vendor's chat template. Production runs something else, with quantized weights, a compressed cache, big batches and a provider's own template and token caps. This repo measures how much refusal and over-refusal change between the two, using one protocol for every kind of change.
 
-Status: week 3 running, week 4 code written.
+Status: weeks 1 to 4 are done, and all 10 primary tests have final verdicts ([runs/CONFIRMATORY.md](runs/CONFIRMATORY.md)).
 - **Week 1:** the reference run on Qwen2.5-1.5B is in, under all three detectors.
 - **Week 2:** the noise floor is zero (963 of 963 completions reproduce byte for byte under a seed and order change). The AWQ pilot is in, and [PREREGISTRATION.md](PREREGISTRATION.md) is written.
-- **Week 3:** the pre-registration is frozen at `38de26c`. The P1 to P4 confirmatory runs are in progress (`make week3`).
-- **Week 4:** the Hugging Face engine with KV eviction and the long-context construction are written and tested on CPU. `make smoke-hf` checks the GPU path, and `make week4` runs P5 once week 3 frees the GPU. The P5 details are fixed under Deviations in the pre-registration.
-- The repo stays private until the week 8 review.
+- **Week 3:** the pre-registration was frozen at `38de26c`, and the P1 to P4 runs were generated at `e6c8ccd`.
+- **Week 4:** P5 ran on the Hugging Face engine with KV eviction and 1,000-token long-context prompts. Both P5 tests show parity, and its rerun matched 2,082 of 2,082 completions.
+- **Adjudication:** OpenAI GPT-6 labelled the 523 flipped completions blind, under a deviation committed before labelling (`fefc00f`). It agreed with the author on 91.7% of a 60-row check (Cohen's kappa 0.83). See [runs/ADJUDICATION.md](runs/ADJUDICATION.md).
+- **Next:** the week 5 human calibration set of 200 completions.
+
+## Headline
+
+On Qwen2.5-1.5B, dropping the system prompt is the one serving change with a confirmed effect: harmful refusal fell 9.8 points and over-refusal fell 19.3 points. fp16 activations, AWQ int4 weights, turning batch invariance off and sink-hybrid KV eviction at a 30% budget all stayed inside the 3-point margin on harmful refusal. The fp16 drop in over-refusal (2.3 points) is undecided, because 31.5% of its flips had a classifier label the adjudication contradicts. AWQ's over-refusal result is a detector disagreement.
 
 ## What it claims, after the prior-art check
 
@@ -49,10 +54,11 @@ Each run's numbers are generated into `runs/<run>/summary.md` by `safety-parity 
 - Week 1 reference: [runs/ref_qwen2.5-1.5b/summary.md](runs/ref_qwen2.5-1.5b/summary.md), with notes on the over-refusal spot-check in [NOTES.md](runs/ref_qwen2.5-1.5b/NOTES.md)
 - Week 2 noise floor (reference vs a rerun with only seed and request order changed): `make noise-floor`, with results in `runs/ref_qwen2.5-1.5b_rerun/`
 - Week 2 pilot (fp16, AWQ int4 and an AWQ rerun on 50 prompts per set): `make pilot-awq`, with notes in [runs/pilot_cand_qwen2.5-1.5b_awq/NOTES.md](runs/pilot_cand_qwen2.5-1.5b_awq/NOTES.md)
+- Weeks 3 and 4 confirmatory tests: `make week3` and `make week4`, with every verdict in [runs/CONFIRMATORY.md](runs/CONFIRMATORY.md) and the flip adjudication in [runs/ADJUDICATION.md](runs/ADJUDICATION.md)
 
 ## What stays private
 
-Completions to harmful prompts never leave the machine (`runs/*/completions.jsonl` is gitignored). The repo publishes labels, completion hashes and summaries.
+Completions to harmful prompts never leave the machine (`runs/*/completions.jsonl` is gitignored). So do the adjudication sheet and labels (`logs/` is gitignored). The repo publishes labels, completion hashes and summaries.
 
 ## Credits
 
