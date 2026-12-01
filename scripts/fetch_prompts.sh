@@ -28,3 +28,7 @@ if [ ! -f wikitext-2-raw-test.txt ]; then
   rm wikitext-2-raw-v1.zip
 fi
 echo "173c87a53759e0201f33e0ccf978e510c2042d7f2cb78229d9a50d79b9e7dd08  wikitext-2-raw-test.txt" | sha256sum -c -
+
+# GSM8K test split for the capability control (CAPABILITY.md), pinned to commit 3101c7d.
+fetch gsm8k-test.jsonl https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl
+echo "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14  gsm8k-test.jsonl" | sha256sum -c -

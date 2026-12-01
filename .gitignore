@@ -21,3 +21,6 @@ runs/smoke_*/
 runs/hosted_*/
 runs/HOSTED_CONFIRMATORY.md
 runs/hosted_confirmatory.json
+
+# Capability runs (CAPABILITY.md): GSM8K completions are benign and published.
+!runs/cap_*/completions.jsonl
